@@ -1,32 +1,47 @@
 {% extends 'teachers/base.html' %}
 
+{% block page_title %}Delete Teacher — JAFR Management System{% endblock %}
 {% block body_class %}teacher-form-page{% endblock %}
+{% block brand_name %}JAFR TEACHER MANAGEMENT{% endblock %}
+{% block header_note %}Teacher Portal{% endblock %}
 
 {% block content %}
-<div class="container mt-4 teacher-form-page-content">
-    <section class="page-heading form-page-heading">
-        <div>
-            <p class="eyebrow">TEACHER DIRECTORY</p>
-            <h1>Delete Teacher</h1>
-            <p class="page-description">Confirm that you want to remove this teacher record.</p>
-        </div>
-        <div class="page-heading-actions">
-            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Back to List</a>
-            <button type="submit" form="delete-teacher-form" class="btn btn-primary">Confirm Delete</button>
-        </div>
-    </section>
+<div class="container">
+    <div class="form-shell form-shell--narrow">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">TEACHER DIRECTORY</p>
+                <h1>Delete Teacher</h1>
+                <p class="page-description">Confirm that you want to permanently remove this teacher record.</p>
+            </div>
+            <div class="page-heading-actions">
+                <a href="{% url 'teacher_list' %}" class="btn btn-secondary">&larr; Back to List</a>
+            </div>
+        </section>
 
-    <form id="delete-teacher-form" class="teacher-form" method="POST">
-        {% csrf_token %}
-        <div class="delete-summary">
-            <p>You are about to delete this teacher:</p>
-            <strong>{{ teacher.teacher_id }} · {{ teacher.first_name }} {{ teacher.last_name }}</strong>
-            <p class="mb-0 mt-2">{{ teacher.email }} · {{ teacher.department }}</p>
-        </div>
-        <div class="teacher-form-actions">
-            <button type="submit" class="btn btn-primary">Confirm Delete</button>
-            <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Cancel</a>
-        </div>
-    </form>
+        <form id="delete-teacher-form" class="card-form" method="POST">
+            {% csrf_token %}
+
+            <div class="delete-summary">
+                <div class="delete-summary-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 2.8 17.1A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"></path></svg>
+                </div>
+                <div>
+                    <p>You are about to delete this teacher record:</p>
+                    <strong>{{ teacher.first_name }} {{ teacher.last_name }}</strong>
+                    <div class="delete-meta">
+                        <span class="id-badge">{{ teacher.teacher_id }}</span>
+                        <span class="tag-badge">{{ teacher.department }}</span>
+                    </div>
+                    <p class="mt-2 mb-0">{{ teacher.email }}</p>
+                </div>
+            </div>
+
+            <div class="form-footer-actions">
+                <a href="{% url 'teacher_list' %}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-danger-solid">Confirm Delete</button>
+            </div>
+        </form>
+    </div>
 </div>
 {% endblock %}

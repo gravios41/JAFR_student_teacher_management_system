@@ -20,6 +20,9 @@ class TeacherSystemTests(TestCase):
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, self.teacher.teacher_id)
 
+        create_page = self.client.get(reverse('teacher_create'))
+        self.assertEqual(create_page.status_code, 200)
+
         create_resp = self.client.post(
             reverse('teacher_create'),
             {

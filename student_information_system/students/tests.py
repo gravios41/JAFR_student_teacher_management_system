@@ -1,6 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 
+from teachers.models import Teacher
+
 from .models import Student
 
 
@@ -16,12 +18,28 @@ class StudentSystemTests(TestCase):
             email='juan@jafr.edu.ph',
             year_level=2,
         )
+        self.teacher = Teacher.objects.create(
+            first_name='Ana',
+            last_name='Lim',
+            email='ana@jafr.edu.ph',
+            department='BSIT',
+        )
 
     def test_portal_home_and_student_list(self):
-        self.assertEqual(self.client.get(reverse('portal_home')).status_code, 200)
+        portal_resp = self.client.get(reverse('portal_home'))
+        self.assertEqual(portal_resp.status_code, 200)
+        self.assertEqual(portal_resp.context['total_students'], 1)
+        self.assertEqual(portal_resp.context['total_teachers'], 1)
+        self.assertContains(portal_resp, '1 student')
+        self.assertContains(portal_resp, '1 teacher')
+
         resp = self.client.get(reverse('student_list'))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, '23-SC-1001')
+        self.assertContains(resp, 'Year 2')
+
+        create_page = self.client.get(reverse('student_create'))
+        self.assertEqual(create_page.status_code, 200)
 
     def test_student_crud_and_filters(self):
         resp = self.client.post(

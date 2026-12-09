@@ -1,10 +1,11 @@
 from django.contrib import admin
 from django.urls import include, path
-from django.views.generic import TemplateView
+
+from students import views as student_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', TemplateView.as_view(template_name='students/portal_home.html'), name='portal_home'),
+    path('', student_views.portal_home, name='portal_home'),
     path('students/', include('students.urls')),
     path('teachers/', include('teachers.urls')),
 ]

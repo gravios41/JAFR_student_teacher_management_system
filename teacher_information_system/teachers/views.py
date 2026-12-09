@@ -2,8 +2,37 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
+from students.models import Student
+
 from .forms import TeacherForm
 from .models import Teacher, next_teacher_id
+
+
+def teacher_landing(request):
+    total_students = Student.objects.count()
+    total_teachers = Teacher.objects.count()
+    total_courses = (
+        Student.objects.exclude(course='')
+        .values('course')
+        .distinct()
+        .count()
+    )
+    total_departments = (
+        Teacher.objects.exclude(department='')
+        .values('department')
+        .distinct()
+        .count()
+    )
+    return render(
+        request,
+        'teachers/landing.html',
+        {
+            'total_students': total_students,
+            'total_teachers': total_teachers,
+            'total_courses': total_courses,
+            'total_departments': total_departments,
+        },
+    )
 
 
 def teacher_create(request):

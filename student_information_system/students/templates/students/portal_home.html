@@ -2,49 +2,284 @@
 
 {% block body_class %}portal-home-page{% endblock %}
 {% block brand_name %}JAFR INFORMATION SYSTEMS{% endblock %}
-{% block header_note %}Portal{% endblock %}
-{% block exit_link %}{% endblock %}
+{% block header_note %}Unified Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .portal-shell {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding-top: clamp(1rem, 3.5vh, 2.5rem);
+    }
+
+    .portal-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 1.75rem;
+    }
+
+    .portal-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        margin-bottom: .9rem;
+        padding: .34rem .8rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--pink-dark);
+        font-size: .74rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .portal-pill-dot {
+        width: .5rem;
+        height: .5rem;
+        border-radius: 50%;
+        background: var(--pink);
+    }
+
+    .portal-hero h1 {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(2rem, 4.2vw, 3.1rem);
+        font-weight: 850;
+        letter-spacing: -.045em;
+        line-height: 1.08;
+    }
+
+    .portal-hero .page-description {
+        max-width: 640px;
+        margin-top: .7rem;
+        font-size: 1.02rem;
+        line-height: 1.55;
+    }
+
+    .portal-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .portal-metric {
+        padding: .95rem 1.1rem;
+        border: 1px solid var(--line-soft);
+        border-radius: .95rem;
+        background: rgb(255 255 255 / 92%);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .portal-metric span {
+        display: block;
+        color: var(--muted);
+        font-size: .76rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .portal-metric strong {
+        display: block;
+        margin-top: .3rem;
+        color: var(--ink);
+        font-size: 1.65rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -.04em;
+    }
+
+    .portal-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .portal-option {
+        display: flex;
+        min-height: 295px;
+        flex-direction: column;
+        padding: clamp(1.4rem, 2.8vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 1.2rem;
+        background: linear-gradient(155deg, var(--paper) 0%, #FFF7FB 100%);
+        box-shadow: var(--shadow-md);
+        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .portal-option:hover {
+        transform: translateY(-3px);
+        border-color: #E7B2C8;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .portal-option-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.35rem;
+    }
+
+    .portal-option-mark {
+        display: grid;
+        width: 3rem;
+        height: 3rem;
+        place-items: center;
+        border-radius: .9rem;
+        background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+        color: var(--paper);
+        box-shadow: 0 8px 18px rgb(217 78 138 / 26%);
+    }
+
+    .portal-option-mark svg {
+        width: 1.35rem;
+        height: 1.35rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.9;
+    }
+
+    .portal-count-badge {
+        padding: .34rem .78rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--soft-gray);
+        color: var(--pink-dark);
+        font-size: .78rem;
+        font-weight: 700;
+    }
+
+    .portal-option h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -.03em;
+    }
+
+    .portal-option-desc {
+        margin: .5rem 0 1.5rem;
+        color: var(--muted);
+        font-size: .94rem;
+        line-height: 1.5;
+    }
+
+    .portal-option-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .65rem;
+        margin-top: auto;
+        padding-top: 1.1rem;
+        border-top: 1px solid var(--line-soft);
+    }
+
+    .portal-option-actions .btn {
+        padding: .65rem 1.05rem;
+        font-size: .9rem;
+    }
+
+    @media (max-width: 991.98px) {
+        .portal-metrics {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .portal-options {
+            grid-template-columns: 1fr;
+        }
+        .portal-option {
+            min-height: 250px;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .portal-option-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<div class="container mt-4 portal-home">
-    <section class="portal-intro">
-        <div>
+<div class="container">
+    <div class="portal-shell">
+        <section class="portal-hero">
+            <span class="portal-pill">
+                <span class="portal-pill-dot" aria-hidden="true"></span>
+                JAFR Academic Portal
+            </span>
             <h1>JAFR Student &amp; Teacher Management System</h1>
-            <p class="page-description">Choose which records you want to manage.</p>
-        </div>
-    </section>
+            <p class="page-description">
+                Manage student enrollments, degree programs, and faculty directories in one unified workspace.
+            </p>
+        </section>
 
-    <section class="portal-options" aria-label="Choose a management system">
-        <article class="portal-option">
-            <div class="portal-option-mark" aria-hidden="true">S</div>
-            <p class="eyebrow">STUDENT DIRECTORY</p>
-            <h2>Students</h2>
-            <p>View, search, add, edit, and delete student records.</p>
-            <a class="btn btn-primary portal-button" href="{% url 'student_list' %}">Open Student System <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="portal-option">
-            <div class="portal-option-mark" aria-hidden="true">T</div>
-            <p class="eyebrow">TEACHER DIRECTORY</p>
-            <h2>Teachers</h2>
-            <p>View, search, add, edit, and delete teacher records.</p>
-            <a class="btn btn-primary portal-button" href="{% url 'teacher_list' %}">Open Teacher System <span aria-hidden="true">→</span></a>
-        </article>
-    </section>
+        <section class="portal-metrics" aria-label="System overview">
+            <div class="portal-metric">
+                <span>Total Students</span>
+                <strong>{{ total_students }}</strong>
+            </div>
+            <div class="portal-metric">
+                <span>Total Teachers</span>
+                <strong>{{ total_teachers }}</strong>
+            </div>
+            <div class="portal-metric">
+                <span>Active Courses</span>
+                <strong>{{ total_courses }}</strong>
+            </div>
+            <div class="portal-metric">
+                <span>Departments</span>
+                <strong>{{ total_departments }}</strong>
+            </div>
+        </section>
+
+        <section class="portal-options" aria-label="Choose a management system">
+            <article class="portal-option">
+                <div class="portal-option-head">
+                    <div class="portal-option-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                    </div>
+                    <span class="portal-count-badge">{{ total_students }} student{{ total_students|pluralize }}</span>
+                </div>
+                <p class="eyebrow">STUDENT DIRECTORY</p>
+                <h2>Students</h2>
+                <p class="portal-option-desc">
+                    Browse student rosters, filter by course and year level, update details, or enroll new students.
+                </p>
+                <div class="portal-option-actions">
+                    <a class="btn btn-primary" href="{% url 'student_list' %}">Open Student System <span aria-hidden="true">&rarr;</span></a>
+                    <a class="btn btn-secondary" href="{% url 'student_create' %}">+ Add Student</a>
+                </div>
+            </article>
+
+            <article class="portal-option">
+                <div class="portal-option-head">
+                    <div class="portal-option-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4M7 9h6M7 12h4"></path></svg>
+                    </div>
+                    <span class="portal-count-badge">{{ total_teachers }} teacher{{ total_teachers|pluralize }}</span>
+                </div>
+                <p class="eyebrow">TEACHER DIRECTORY</p>
+                <h2>Teachers</h2>
+                <p class="portal-option-desc">
+                    Manage faculty records with auto-generated teacher IDs, department filtering, and contact updates.
+                </p>
+                <div class="portal-option-actions">
+                    <a class="btn btn-primary" href="{% url 'teacher_list' %}">Open Teacher System <span aria-hidden="true">&rarr;</span></a>
+                    <a class="btn btn-secondary" href="{% url 'teacher_create' %}">+ Add Teacher</a>
+                </div>
+            </article>
+        </section>
+    </div>
 </div>
-<style>
-    .portal-home-page .brand-mark { display: none; }
-    .portal-home { padding-top: clamp(2rem, 7vh, 5rem); }
-    .portal-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
-    .portal-intro h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 750; letter-spacing: -.06em; }
-    .portal-intro .page-description { margin-top: .65rem; font-size: 1.05rem; }
-    .portal-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
-    .portal-option { display: flex; min-height: 270px; flex-direction: column; align-items: flex-start; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid #F8D4E4; border-radius: 1.25rem; background: linear-gradient(145deg, var(--paper), #FFF8FB); box-shadow: 0 16px 38px rgb(190 71 121 / 10%); }
-    .portal-option-mark { display: grid; width: 2.7rem; height: 2.7rem; margin-bottom: 1.4rem; place-items: center; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--pink-dark)); color: var(--paper); font-weight: 700; box-shadow: 0 8px 18px rgb(217 95 145 / 24%); }
-    .portal-option .eyebrow { margin-bottom: .35rem; }
-    .portal-option h2 { margin: 0; font-size: 1.7rem; }
-    .portal-option > p:not(.eyebrow) { margin: .4rem 0 1.4rem; color: var(--muted); }
-    .portal-button { display: inline-flex; align-items: center; gap: .7rem; margin-top: auto; padding: .75rem 1rem; }
-    @media (max-width: 650px) { .portal-options { grid-template-columns: 1fr; } .portal-option { min-height: 230px; } }
-    @media (max-width: 575.98px) { .portal-intro { flex-direction: column; } }
-</style>
 {% endblock %}
