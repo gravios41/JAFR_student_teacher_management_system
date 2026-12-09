@@ -1,14 +1,10 @@
 import os
-import sys
 from pathlib import Path
 
 import dj_database_url
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BASE_DIR.parent
-TEACHER_APP_DIR = REPO_ROOT / 'teacher_information_system'
-if str(TEACHER_APP_DIR) not in sys.path:
-    sys.path.insert(0, str(TEACHER_APP_DIR))
 
 
 def _load_env_file(env_path: Path) -> None:
@@ -67,7 +63,8 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'student_information_system.urls'
+ROOT_URLCONF = 'JAFR_STUDENT_TEACHER_MANAGEMENT_SYSTEM.urls'
+ASGI_APPLICATION = 'JAFR_STUDENT_TEACHER_MANAGEMENT_SYSTEM.asgi.application'
 
 TEMPLATES = [
     {
@@ -85,7 +82,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'student_information_system.wsgi.application'
+WSGI_APPLICATION = 'JAFR_STUDENT_TEACHER_MANAGEMENT_SYSTEM.wsgi.application'
 
 if os.environ.get('DATABASE_URL'):
     DATABASES = {

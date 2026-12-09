@@ -1,1 +1,1 @@
-web: gunicorn --chdir student_information_system student_information_system.wsgi:application
+web: gunicorn JAFR_STUDENT_TEACHER_MANAGEMENT_SYSTEM.wsgi:application

@@ -3,8 +3,7 @@
 __pycache__/
 *.py[cod]
 *.sqlite3
-/student_information_system/staticfiles/
-/teacher_information_system/staticfiles/
+/JAFR_STUDENT_TEACHER_MANAGEMENT_SYSTEM/staticfiles/
 .venv/
 venv/
 .vscode/

@@ -2,11 +2,19 @@
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
+from pathlib import Path
 
 
 def main():
     """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'student_information_system.settings')
+    project_dir = Path(__file__).resolve().parent / 'JAFR_STUDENT_TEACHER_MANAGEMENT_SYSTEM'
+    if str(project_dir) not in sys.path:
+        sys.path.insert(0, str(project_dir))
+
+    os.environ.setdefault(
+        'DJANGO_SETTINGS_MODULE',
+        'JAFR_STUDENT_TEACHER_MANAGEMENT_SYSTEM.settings',
+    )
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:
