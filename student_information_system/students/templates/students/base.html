@@ -877,7 +877,7 @@
                         <a class="top-nav-link {% if url_name|slice:':8' == 'student_' %}is-active{% endif %}" href="{% url 'student_list' %}">Students</a>
                         <a class="top-nav-link {% if url_name|slice:':8' == 'teacher_' %}is-active{% endif %}" href="{% url 'teacher_list' %}">Teachers</a>
                     </nav>
-                    <span class="header-note">{% block header_note %}Student Portal{% endblock %}</span>
+                    <span class="header-note">{{ user_role|default:"Portal" }}</span>
                     <span class="user-pill" title="Signed in account">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
                         {{ user.username }}
@@ -895,6 +895,16 @@
     {% endwith %}
 
     <main>
+        {% if messages %}
+        <div class="container mb-3">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show border-0 shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 

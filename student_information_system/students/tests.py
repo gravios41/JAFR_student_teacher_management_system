@@ -1,4 +1,6 @@
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 
@@ -11,7 +13,19 @@ User = get_user_model()
 
 class StudentSystemTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='staff', password='testpassword123')
+        self.user = User.objects.create_superuser(
+            username='admin',
+            email='admin@jafr.edu.ph',
+            password='testpassword123',
+        )
+        teacher_group, _ = Group.objects.get_or_create(name='Teacher')
+        student_group, _ = Group.objects.get_or_create(name='Student')
+
+        self.teacher_user = User.objects.create_user(username='teacher', password='testpassword123')
+        self.teacher_user.groups.add(teacher_group)
+
+        self.student_user = User.objects.create_user(username='student', password='testpassword123')
+        self.student_user.groups.add(student_group)
         self.student = Student.objects.create(
             student_id='23-SC-1001',
             first_name='Juan',
@@ -42,19 +56,44 @@ class StudentSystemTests(TestCase):
 
         bad_login = self.client.post(
             reverse('login'),
-            {'username': 'staff', 'password': 'wrong-password'},
+            {'username': 'admin', 'password': 'wrong-password'},
         )
         self.assertEqual(bad_login.status_code, 200)
         self.assertContains(bad_login, 'Invalid username or password')
 
         good_login = self.client.post(
             reverse('login'),
-            {'username': 'staff', 'password': 'testpassword123'},
+            {'username': 'admin', 'password': 'testpassword123'},
         )
         self.assertRedirects(good_login, reverse('portal_home'))
 
         logout_resp = self.client.post(reverse('logout'))
         self.assertRedirects(logout_resp, reverse('login'))
+
+    def test_role_permissions_and_seed_accounts(self):
+        # Student account has read-only access
+        self.client.force_login(self.student_user)
+        student_list_resp = self.client.get(reverse('student_list'))
+        self.assertContains(student_list_resp, 'View Only')
+        self.assertNotContains(student_list_resp, '+ Add Student')
+        denied_create = self.client.get(reverse('student_create'))
+        self.assertRedirects(denied_create, reverse('student_list'))
+
+        # Teacher account can manage students but is view-only for teachers
+        self.client.force_login(self.teacher_user)
+        self.assertEqual(self.client.get(reverse('student_create')).status_code, 200)
+        teacher_list_resp = self.client.get(reverse('teacher_list'))
+        self.assertContains(teacher_list_resp, 'View Only')
+        self.assertNotContains(teacher_list_resp, '+ Add Teacher')
+        denied_teacher_create = self.client.get(reverse('teacher_create'))
+        self.assertRedirects(denied_teacher_create, reverse('teacher_list'))
+
+        # Seed command creates exactly one Admin, Teacher, and Student account
+        User.objects.all().delete()
+        call_command('seed_jafr_data')
+        self.assertTrue(User.objects.filter(username='admin', is_superuser=True).exists())
+        self.assertTrue(User.objects.filter(username='teacher', groups__name='Teacher').exists())
+        self.assertTrue(User.objects.filter(username='student', groups__name='Student').exists())
 
     def test_portal_home_and_student_list(self):
         self.client.force_login(self.user)

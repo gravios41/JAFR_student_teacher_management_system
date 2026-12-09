@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
@@ -7,6 +8,7 @@ from teachers.models import Teacher
 
 from .forms import StudentForm
 from .models import Student
+from .permissions import can_manage_students
 
 
 @login_required
@@ -39,6 +41,9 @@ def portal_home(request):
 
 @login_required
 def student_create(request):
+    if not can_manage_students(request.user):
+        messages.warning(request, 'Student accounts have view-only access to records.')
+        return redirect('student_list')
     if request.method == 'POST':
         form = StudentForm(request.POST)
         if form.is_valid():
@@ -106,6 +111,9 @@ def student_list(request):
 
 @login_required
 def student_update(request, pk):
+    if not can_manage_students(request.user):
+        messages.warning(request, 'Student accounts have view-only access to records.')
+        return redirect('student_list')
     student = get_object_or_404(Student, pk=pk)
 
     if request.method == 'POST':
@@ -125,6 +133,9 @@ def student_update(request, pk):
 
 @login_required
 def student_delete(request, pk):
+    if not can_manage_students(request.user):
+        messages.warning(request, 'Student accounts have view-only access to records.')
+        return redirect('student_list')
     student = get_object_or_404(Student, pk=pk)
 
     if request.method == 'POST':

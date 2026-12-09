@@ -258,7 +258,9 @@
                 </p>
                 <div class="portal-option-actions">
                     <a class="btn btn-primary" href="{% url 'student_list' %}">Open Student System <span aria-hidden="true">&rarr;</span></a>
-                    <a class="btn btn-secondary" href="{% url 'student_create' %}">+ Add Student</a>
+                    {% if can_manage_students %}
+                        <a class="btn btn-secondary" href="{% url 'student_create' %}">+ Add Student</a>
+                    {% endif %}
                 </div>
             </article>
 
@@ -276,7 +278,9 @@
                 </p>
                 <div class="portal-option-actions">
                     <a class="btn btn-primary" href="{% url 'teacher_list' %}">Open Teacher System <span aria-hidden="true">&rarr;</span></a>
-                    <a class="btn btn-secondary" href="{% url 'teacher_create' %}">+ Add Teacher</a>
+                    {% if can_manage_teachers %}
+                        <a class="btn btn-secondary" href="{% url 'teacher_create' %}">+ Add Teacher</a>
+                    {% endif %}
                 </div>
             </article>
         </section>

@@ -13,9 +13,13 @@
             <p class="page-description">Search, filter, and manage faculty profiles and department assignments.</p>
         </div>
         <div class="page-heading-actions">
-            <a href="{% url 'teacher_create' %}" class="btn btn-primary">
-                <span aria-hidden="true">+</span> Add Teacher
-            </a>
+            {% if can_manage_teachers %}
+                <a href="{% url 'teacher_create' %}" class="btn btn-primary">
+                    <span aria-hidden="true">+</span> Add Teacher
+                </a>
+            {% else %}
+                <span class="page-status">View Only</span>
+            {% endif %}
         </div>
     </section>
 
@@ -101,7 +105,9 @@
                         <th>Email</th>
                         <th>Department</th>
                         <th>Contact Number</th>
-                        <th class="text-end">Actions</th>
+                        {% if can_manage_teachers %}
+                            <th class="text-end">Actions</th>
+                        {% endif %}
                     </tr>
                 </thead>
                 <tbody>
@@ -113,20 +119,22 @@
                         <td class="email-cell">{{ teacher.email }}</td>
                         <td><span class="tag-badge">{{ teacher.department }}</span></td>
                         <td>{{ teacher.contact_number|default:"—" }}</td>
-                        <td class="action-cell">
-                            <div class="action-group">
-                                <a href="{% url 'teacher_update' teacher.pk %}" class="btn btn-edit btn-sm">Edit</a>
-                                <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-delete-outline btn-sm">Delete</a>
-                            </div>
-                        </td>
+                        {% if can_manage_teachers %}
+                            <td class="action-cell">
+                                <div class="action-group">
+                                    <a href="{% url 'teacher_update' teacher.pk %}" class="btn btn-edit btn-sm">Edit</a>
+                                    <a href="{% url 'teacher_delete' teacher.pk %}" class="btn btn-delete-outline btn-sm">Delete</a>
+                                </div>
+                            </td>
+                        {% endif %}
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="7" class="empty-state">
+                        <td colspan="{% if can_manage_teachers %}7{% else %}6{% endif %}" class="empty-state">
                             <p>No teacher records match your current filters.</p>
                             {% if search_query or department_filter %}
                                 <a href="{% url 'teacher_list' %}" class="btn btn-secondary btn-sm">Reset Filters</a>
-                            {% else %}
+                            {% elif can_manage_teachers %}
                                 <a href="{% url 'teacher_create' %}" class="btn btn-primary btn-sm">+ Add First Teacher</a>
                             {% endif %}
                         </td>

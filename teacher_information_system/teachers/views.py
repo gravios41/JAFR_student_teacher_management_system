@@ -1,9 +1,11 @@
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
 from students.models import Student
+from students.permissions import can_manage_teachers
 
 from .forms import TeacherForm
 from .models import Teacher, next_teacher_id
@@ -39,6 +41,9 @@ def teacher_landing(request):
 
 @login_required
 def teacher_create(request):
+    if not can_manage_teachers(request.user):
+        messages.warning(request, 'Only administrators can add teacher records.')
+        return redirect('teacher_list')
     if request.method == 'POST':
         form = TeacherForm(request.POST)
         if form.is_valid():
@@ -60,6 +65,9 @@ def teacher_create(request):
 
 @login_required
 def teacher_update(request, pk):
+    if not can_manage_teachers(request.user):
+        messages.warning(request, 'Only administrators can edit teacher records.')
+        return redirect('teacher_list')
     teacher = get_object_or_404(Teacher, pk=pk)
     if request.method == 'POST':
         form = TeacherForm(request.POST, instance=teacher)
@@ -82,6 +90,9 @@ def teacher_update(request, pk):
 
 @login_required
 def teacher_delete(request, pk):
+    if not can_manage_teachers(request.user):
+        messages.warning(request, 'Only administrators can delete teacher records.')
+        return redirect('teacher_list')
     teacher = get_object_or_404(Teacher, pk=pk)
     if request.method == 'POST':
         teacher.delete()

@@ -9,7 +9,11 @@ User = get_user_model()
 
 class TeacherSystemTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user(username='staff', password='testpassword123')
+        self.user = User.objects.create_superuser(
+            username='admin',
+            email='admin@jafr.edu.ph',
+            password='testpassword123',
+        )
         self.teacher = Teacher.objects.create(
             first_name='Marco',
             last_name='Villanueva',

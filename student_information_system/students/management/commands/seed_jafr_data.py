@@ -1,6 +1,7 @@
 import os
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.core.management.base import BaseCommand
 
 from students.models import Student
@@ -10,7 +11,7 @@ User = get_user_model()
 
 
 class Command(BaseCommand):
-    help = 'Seed sample students and teachers (BSIT, BSBA, BSED majors) and ensure admin superuser exists.'
+    help = 'Seed sample students, teachers, and one Admin, Teacher, and Student login account.'
 
     def handle(self, *args, **options):
         admin_username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'admin').strip() or 'admin'
@@ -23,6 +24,45 @@ class Command(BaseCommand):
         if created:
             admin_user.set_password(env_pw or 'admin1234')
             admin_user.save()
+
+        teacher_group, _ = Group.objects.get_or_create(name='Teacher')
+        student_group, _ = Group.objects.get_or_create(name='Student')
+
+        teacher_username = os.environ.get('DJANGO_TEACHER_USERNAME', 'teacher').strip() or 'teacher'
+        teacher_pw = os.environ.get('DJANGO_TEACHER_PASSWORD', '').strip() or 'teacher1234'
+        teacher_user, t_created = User.objects.get_or_create(
+            username=teacher_username,
+            defaults={
+                'email': 'marco.villanueva@jafr.edu.ph',
+                'first_name': 'Marco',
+                'last_name': 'Villanueva',
+                'is_staff': False,
+                'is_superuser': False,
+                'is_active': True,
+            },
+        )
+        if t_created:
+            teacher_user.set_password(teacher_pw)
+            teacher_user.save()
+        teacher_user.groups.add(teacher_group)
+
+        student_username = os.environ.get('DJANGO_STUDENT_USERNAME', 'student').strip() or 'student'
+        student_pw = os.environ.get('DJANGO_STUDENT_PASSWORD', '').strip() or 'student1234'
+        student_user, s_created = User.objects.get_or_create(
+            username=student_username,
+            defaults={
+                'email': 'juan.delacruz@jafr.edu.ph',
+                'first_name': 'Juan',
+                'last_name': 'Dela Cruz',
+                'is_staff': False,
+                'is_superuser': False,
+                'is_active': True,
+            },
+        )
+        if s_created:
+            student_user.set_password(student_pw)
+            student_user.save()
+        student_user.groups.add(student_group)
 
         students_spec = [
             ('23-SC-0001', 'Juan', 'Santos', 'Dela Cruz', 20, 'BSIT', 'juan.delacruz@jafr.edu.ph', 2),
