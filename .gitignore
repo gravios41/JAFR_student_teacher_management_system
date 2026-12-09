@@ -1,0 +1,14 @@
+.env
+*.env.local
+__pycache__/
+*.py[cod]
+*.sqlite3
+/student_information_system/staticfiles/
+/teacher_information_system/staticfiles/
+.venv/
+venv/
+.vscode/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
