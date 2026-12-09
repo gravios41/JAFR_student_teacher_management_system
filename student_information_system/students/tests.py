@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
@@ -5,9 +6,12 @@ from teachers.models import Teacher
 
 from .models import Student
 
+User = get_user_model()
+
 
 class StudentSystemTests(TestCase):
     def setUp(self):
+        self.user = User.objects.create_user(username='staff', password='testpassword123')
         self.student = Student.objects.create(
             student_id='23-SC-1001',
             first_name='Juan',
@@ -25,7 +29,35 @@ class StudentSystemTests(TestCase):
             department='BSIT',
         )
 
+    def test_authentication_required_and_login_logout(self):
+        anon_resp = self.client.get(reverse('portal_home'))
+        self.assertRedirects(anon_resp, f"{reverse('login')}?next={reverse('portal_home')}")
+
+        anon_list = self.client.get(reverse('student_list'))
+        self.assertRedirects(anon_list, f"{reverse('login')}?next={reverse('student_list')}")
+
+        login_page = self.client.get(reverse('login'))
+        self.assertEqual(login_page.status_code, 200)
+        self.assertContains(login_page, 'Sign In')
+
+        bad_login = self.client.post(
+            reverse('login'),
+            {'username': 'staff', 'password': 'wrong-password'},
+        )
+        self.assertEqual(bad_login.status_code, 200)
+        self.assertContains(bad_login, 'Invalid username or password')
+
+        good_login = self.client.post(
+            reverse('login'),
+            {'username': 'staff', 'password': 'testpassword123'},
+        )
+        self.assertRedirects(good_login, reverse('portal_home'))
+
+        logout_resp = self.client.post(reverse('logout'))
+        self.assertRedirects(logout_resp, reverse('login'))
+
     def test_portal_home_and_student_list(self):
+        self.client.force_login(self.user)
         portal_resp = self.client.get(reverse('portal_home'))
         self.assertEqual(portal_resp.status_code, 200)
         self.assertEqual(portal_resp.context['total_students'], 1)
@@ -42,6 +74,7 @@ class StudentSystemTests(TestCase):
         self.assertEqual(create_page.status_code, 200)
 
     def test_student_crud_and_filters(self):
+        self.client.force_login(self.user)
         resp = self.client.post(
             reverse('student_create'),
             {

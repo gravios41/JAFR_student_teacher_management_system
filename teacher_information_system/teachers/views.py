@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
@@ -8,6 +9,7 @@ from .forms import TeacherForm
 from .models import Teacher, next_teacher_id
 
 
+@login_required
 def teacher_landing(request):
     total_students = Student.objects.count()
     total_teachers = Teacher.objects.count()
@@ -35,6 +37,7 @@ def teacher_landing(request):
     )
 
 
+@login_required
 def teacher_create(request):
     if request.method == 'POST':
         form = TeacherForm(request.POST)
@@ -55,6 +58,7 @@ def teacher_create(request):
     )
 
 
+@login_required
 def teacher_update(request, pk):
     teacher = get_object_or_404(Teacher, pk=pk)
     if request.method == 'POST':
@@ -76,6 +80,7 @@ def teacher_update(request, pk):
     )
 
 
+@login_required
 def teacher_delete(request, pk):
     teacher = get_object_or_404(Teacher, pk=pk)
     if request.method == 'POST':
@@ -84,6 +89,7 @@ def teacher_delete(request, pk):
     return render(request, 'teachers/teacher_confirm_delete.html', {'teacher': teacher})
 
 
+@login_required
 def teacher_list(request):
     teachers = Teacher.objects.all()
     search_query = request.GET.get('q', '').strip()

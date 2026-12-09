@@ -1,0 +1,153 @@
+{% extends 'students/base.html' %}
+
+{% block page_title %}Sign In — JAFR Student &amp; Teacher Management System{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block brand_name %}JAFR INFORMATION SYSTEMS{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-shell {
+        max-width: 450px;
+        margin: clamp(1.5rem, 6vh, 4rem) auto 0;
+    }
+
+    .login-card {
+        padding: 2rem;
+        border: 1px solid var(--line);
+        border-radius: 1.25rem;
+        background: linear-gradient(155deg, var(--paper) 0%, #FFF8FB 100%);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .login-badge-icon {
+        display: grid;
+        width: 3rem;
+        height: 3rem;
+        margin-bottom: 1.15rem;
+        place-items: center;
+        border-radius: .9rem;
+        background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+        color: var(--paper);
+        box-shadow: 0 8px 18px rgb(217 78 138 / 25%);
+    }
+
+    .login-badge-icon svg {
+        width: 1.35rem;
+        height: 1.35rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.9;
+    }
+
+    .login-card h1 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.65rem;
+        font-weight: 800;
+        letter-spacing: -.035em;
+    }
+
+    .login-subtitle {
+        margin: .45rem 0 1.5rem;
+        color: var(--muted);
+        font-size: .92rem;
+        line-height: 1.45;
+    }
+
+    .login-alert {
+        margin-bottom: 1.15rem;
+        padding: .75rem .95rem;
+        border: 1px solid var(--danger-line);
+        border-radius: .7rem;
+        background: var(--danger-bg);
+        color: var(--danger-ink);
+        font-size: .86rem;
+        font-weight: 600;
+    }
+
+    .login-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .login-submit {
+        width: 100%;
+        min-height: 2.85rem;
+        margin-top: 1.35rem;
+        font-size: .95rem;
+    }
+
+    .login-help {
+        margin: 1.15rem 0 0;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line-soft);
+        color: var(--muted);
+        font-size: .8rem;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="login-shell">
+        <div class="login-card">
+            <div class="login-badge-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </div>
+            <p class="eyebrow">JAFR PORTAL ACCESS</p>
+            <h1>Sign In</h1>
+            <p class="login-subtitle">
+                Enter your staff or administrator credentials to access student and teacher records.
+            </p>
+
+            {% if form.errors %}
+                <div class="login-alert" role="alert">
+                    Invalid username or password. Please check your credentials and try again.
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'login' %}" class="card-form p-0 border-0 shadow-none bg-transparent">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="login-fields">
+                    <div class="form-field">
+                        <label for="id_username">Username<span class="required-mark">*</span></label>
+                        <input type="text"
+                               name="username"
+                               id="id_username"
+                               value="{{ form.username.value|default:'' }}"
+                               class="form-control"
+                               placeholder="Enter your username"
+                               autocomplete="username"
+                               autofocus
+                               required>
+                    </div>
+                    <div class="form-field">
+                        <label for="id_password">Password<span class="required-mark">*</span></label>
+                        <input type="password"
+                               name="password"
+                               id="id_password"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary login-submit">
+                    Sign In <span aria-hidden="true">&rarr;</span>
+                </button>
+            </form>
+
+            <p class="login-help">
+                JAFR Student &amp; Teacher Management System
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

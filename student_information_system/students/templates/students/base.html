@@ -168,6 +168,47 @@
             white-space: nowrap;
         }
 
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .38rem;
+            padding: .38rem .8rem;
+            border: 1px solid var(--line-soft);
+            border-radius: 999px;
+            background: var(--canvas);
+            color: var(--ink-soft);
+            font-size: .8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .user-pill svg {
+            width: .9rem;
+            height: .9rem;
+            fill: none;
+            stroke: var(--pink-dark);
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.9;
+        }
+
+        .btn-logout {
+            padding: .4rem .88rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--paper);
+            color: var(--ink-soft);
+            font-size: .8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .btn-logout:hover {
+            border-color: var(--danger-line);
+            background: var(--danger-bg);
+            color: var(--danger-ink);
+        }
+
         main {
             flex: 1 0 auto;
             padding: 1.75rem 0 3.25rem;
@@ -830,12 +871,24 @@
             </a>
 
             <div class="header-nav-group">
-                <nav class="top-nav" aria-label="Primary navigation">
-                    <a class="top-nav-link {% if url_name == 'portal_home' %}is-active{% endif %}" href="{% url 'portal_home' %}">Home</a>
-                    <a class="top-nav-link {% if url_name|slice:':8' == 'student_' %}is-active{% endif %}" href="{% url 'student_list' %}">Students</a>
-                    <a class="top-nav-link {% if url_name|slice:':8' == 'teacher_' %}is-active{% endif %}" href="{% url 'teacher_list' %}">Teachers</a>
-                </nav>
-                <span class="header-note">{% block header_note %}Student Portal{% endblock %}</span>
+                {% if user.is_authenticated %}
+                    <nav class="top-nav" aria-label="Primary navigation">
+                        <a class="top-nav-link {% if url_name == 'portal_home' %}is-active{% endif %}" href="{% url 'portal_home' %}">Home</a>
+                        <a class="top-nav-link {% if url_name|slice:':8' == 'student_' %}is-active{% endif %}" href="{% url 'student_list' %}">Students</a>
+                        <a class="top-nav-link {% if url_name|slice:':8' == 'teacher_' %}is-active{% endif %}" href="{% url 'teacher_list' %}">Teachers</a>
+                    </nav>
+                    <span class="header-note">{% block header_note %}Student Portal{% endblock %}</span>
+                    <span class="user-pill" title="Signed in account">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+                        {{ user.username }}
+                    </span>
+                    <form method="post" action="{% url 'logout' %}" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-logout">Sign Out</button>
+                    </form>
+                {% else %}
+                    <span class="header-note">{% block guest_note %}Account Login{% endblock %}</span>
+                {% endif %}
             </div>
         </div>
     </header>

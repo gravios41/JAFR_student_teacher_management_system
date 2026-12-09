@@ -1,11 +1,15 @@
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
 from .models import Teacher
 
+User = get_user_model()
+
 
 class TeacherSystemTests(TestCase):
     def setUp(self):
+        self.user = User.objects.create_user(username='staff', password='testpassword123')
         self.teacher = Teacher.objects.create(
             first_name='Marco',
             last_name='Villanueva',
@@ -15,6 +19,10 @@ class TeacherSystemTests(TestCase):
         )
 
     def test_teacher_id_auto_generated_and_crud(self):
+        anon_resp = self.client.get(reverse('teacher_list'))
+        self.assertRedirects(anon_resp, f"{reverse('login')}?next={reverse('teacher_list')}")
+
+        self.client.force_login(self.user)
         self.assertTrue(self.teacher.teacher_id.startswith('TC-'))
         resp = self.client.get(reverse('teacher_list'))
         self.assertEqual(resp.status_code, 200)
